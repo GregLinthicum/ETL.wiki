@@ -1,1 +1,1 @@
-Welcome to the ETL wiki!
+You can also trigger one or more Glue jobs from an external source such as an AWS Lambda function.
