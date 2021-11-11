@@ -12,7 +12,7 @@
 [scalar-subqueries-apache-spark-sql](https://www.waitingforcode.com/apache-spark-sql/correlated-scalar-subqueries-apache-spark-sql/read)
 
 
-#%% using where with subquery
+## #%% using where with subquery
 tst.where(F.col('time')> F.max(tst_sub.select('time'))).show()
 
 You need to collect the max time into a numerical variable in Python before putting it in the filter:
