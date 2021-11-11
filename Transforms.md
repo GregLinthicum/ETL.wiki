@@ -19,6 +19,8 @@ You need to collect the max time into a numerical variable in Python before putt
 
 [tst.where(F.col('time') > tst_sub.select(F.max('time')).head()[0]).show()](https://stackoverflow.com/questions/67784006/running-subqueries-in-pyspark-using-where-or-filter-statement)
 
+[filter in pySpark](https://www.datasciencemadesimple.com/subset-or-filter-data-with-multiple-conditions-in-pyspark/)
+
 
 
 
