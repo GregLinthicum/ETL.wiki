@@ -11,6 +11,8 @@
 
 [scalar-subqueries-apache-spark-sql](https://www.waitingforcode.com/apache-spark-sql/correlated-scalar-subqueries-apache-spark-sql/read)
 
+[Spark 2.2.0 programming guide](https://spark.apache.org/docs/2.2.0/sql-programming-guide.html)
+
 
 ## #%% using where with subquery
 tst.where(F.col('time')> F.max(tst_sub.select('time'))).show()
