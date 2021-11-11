@@ -9,7 +9,9 @@
 
 [Scala allows Subqueries in Apache Spark 2.0](https://databricks-prod-cloudfront.cloud.databricks.com/public/4027ec902e239c93eaaa8714f173bcfc/2728434780191932/1483312212640900/6987336228780374/latest.html)
 
-[scalar-subqueries-apache-spark-sql](https://www.waitingforcode.com/apache-spark-sql/correlated-scalar-subqueries-apache-spark-sql/read)
+[scalar-subqueries-apache-spark-sql. Examples](https://www.waitingforcode.com/apache-spark-sql/correlated-scalar-subqueries-apache-spark-sql/read)
+
+[Spark Subqueries in Scala](https://github.com/apache/spark/blob/df89f1d43d4eaa1dd8a439a8e48bca16b67d5b48/sql/core/src/test/scala/org/apache/spark/sql/SubquerySuite.scala)
 
 [Spark 2.2.0 programming guide](https://spark.apache.org/docs/2.2.0/sql-programming-guide.html)
 
