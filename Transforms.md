@@ -10,3 +10,16 @@
 [Scala allows Subqueries in Apache Spark 2.0](https://databricks-prod-cloudfront.cloud.databricks.com/public/4027ec902e239c93eaaa8714f173bcfc/2728434780191932/1483312212640900/6987336228780374/latest.html)
 
 [scalar-subqueries-apache-spark-sql](https://www.waitingforcode.com/apache-spark-sql/correlated-scalar-subqueries-apache-spark-sql/read)
+
+
+#%% using where with subquery
+tst.where(F.col('time')> F.max(tst_sub.select('time'))).show()
+
+You need to collect the max time into a numerical variable in Python before putting it in the filter:
+
+[tst.where(F.col('time') > tst_sub.select(F.max('time')).head()[0]).show()](https://stackoverflow.com/questions/67784006/running-subqueries-in-pyspark-using-where-or-filter-statement)
+
+
+
+
+
