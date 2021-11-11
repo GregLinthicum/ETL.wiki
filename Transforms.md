@@ -2,3 +2,4 @@
 
 [Correlated subquery using sql syntax in PySpark is not an option](https://stackoverflow.com/questions/65358584/pyspark-error-while-running-sql-subquery-analysisexception-ucorrelated-column) , so in this case I ran the queries seperately with some twigs in sql query and left joined it using df.join to get the desired output through PySpark, this is how this issue was resolved
 
+[Scala allows Subqueries in Apache Spark 2.0](https://databricks-prod-cloudfront.cloud.databricks.com/public/4027ec902e239c93eaaa8714f173bcfc/2728434780191932/1483312212640900/6987336228780374/latest.html)
