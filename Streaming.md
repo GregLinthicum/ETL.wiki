@@ -1,9 +1,10 @@
 ## AWS Kinesis Streams
-
+Focused on ingesting, stores data for 24h by default and up to 7 days optionally.
 Streaming data to broader set of destinations, including **Spark** and these linked vis KCL ( Kinesis Client Library). 
 
 ## AWS Kinesis Firehose
 
 A fully managed part of AWS Kinesis Streams.
+No data storage.
 Streaming data to predefined destinations such as Amazon S3, Amazon Redshift, Amazon OpenSearch Service, and **Splunk**. Kinesis Data Firehose also supports any custom HTTP endpoint or HTTP endpoints owned by supported third-party service providers, including Datadog, MongoDB, and New Relic.
 
