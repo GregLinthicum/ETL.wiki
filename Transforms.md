@@ -17,7 +17,7 @@
 
 [Spark 3.2.0 programming guide](https://spark.apache.org/docs/3.2.0/sql-programming-guide.html)
 
-## #%% using where with subquery
+## Using subquery in AWS Glue WHERE clause
 tst.where(F.col('time')> F.max(tst_sub.select('time'))).show()
 
 You need to collect the max time into a numerical variable in Python before putting it in the filter:
