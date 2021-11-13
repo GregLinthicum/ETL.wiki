@@ -25,7 +25,8 @@ You need to collect the max xxxx into a numerical variable in Python before putt
 [tst.where(F.col('time') > tst_sub.select(F.max('time')).head()[0]).show()](https://stackoverflow.com/questions/67784006/running-subqueries-in-pyspark-using-where-or-filter-statement)
 
 
-[filter in pySpark](https://www.datasciencemadesimple.com/subset-or-filter-data-with-multiple-conditions-in-pyspark/)
+[.colRegex and filter in PySpark](https://www.datasciencemadesimple.com/subset-or-filter-data-with-multiple-conditions-in-pyspark/) df.select(df.colRegex("`(mathe)+?.+`")).show()
+
 
 
 
