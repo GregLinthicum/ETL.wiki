@@ -27,8 +27,16 @@ You need to collect the max xxxx into a numerical variable in Python before putt
 
 [.colRegex and filter in PySpark](https://www.datasciencemadesimple.com/subset-or-filter-data-with-multiple-conditions-in-pyspark/) df.select(df.colRegex("`(mathe)+?.+`")).show()
 
+## using subquery on From clause ( Spark, Scala not PySpark)
 
+[](https://stackoverflow.com/questions/63079534/correlated-subquery-in-spark-sql)
+\
+spark.sql("""
+          select orderid, custid, case when existing_customer is null then 'N' else 'Y' end existing_customer
+          from (select o.orderid, o.custid, c.custid existing_customer
+                from orders o
+                left join customer c
+                 on c.custid = o.custid)""").show
 
-
-
+\
 
