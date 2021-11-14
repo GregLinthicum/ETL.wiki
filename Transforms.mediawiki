@@ -15,7 +15,7 @@
 
 [https://spark.apache.org/docs/3.2.0/sql-programming-guide.html  Spark 3.2.0 programming guide]
 
-## Using subquery in AWS Glue WHERE clause
+Using subquery in AWS Glue WHERE clause
 
 tst.where(F.col('time')> F.max(tst_sub.select('time'))).show()
 
@@ -26,7 +26,7 @@ You need to collect the max xxxx into a numerical variable in Python before putt
 
 [https://www.datasciencemadesimple.com/subset-or-filter-data-with-multiple-conditions-in-pyspark/   .colRegex and filter in PySpark] df.select(df.colRegex("`(mathe)+?.+`")).show()
 
-## using subquery on From clause ( Spark, Scala not PySpark)
+Using subquery on From clause ( Spark, Scala not PySpark)
 
 [https://stackoverflow.com/questions/63079534/correlated-subquery-in-spark-sql  subquery in FROM clause in spark-sql:]
 
@@ -36,4 +36,7 @@ You need to collect the max xxxx into a numerical variable in Python before putt
                 left join customer c
                  on c.custid = o.custid)""").show
 
+Using LEFT JOIN as subquery
+
+{https://stackoverflow.com/questions/50446857/pyspark-sql-more-than-one-row-returned-by-a-subquery-used-as-an-expression  test.join(train.select('a', 'aml_freq_a'), ['a'], 'left')  ]
 
