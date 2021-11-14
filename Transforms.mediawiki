@@ -40,3 +40,5 @@ Using LEFT JOIN as subquery
 
 [https://stackoverflow.com/questions/50446857/pyspark-sql-more-than-one-row-returned-by-a-subquery-used-as-an-expression  test.join(train.select('a', 'aml_freq_a'), ['a'], 'left')  ]
 
+
+[https://stackoverflow.com/questions/67872680/equivalent-code-from-python-apply-function-to-pyspark-code-using-udf  adding column with substring:: df2 = df.withColumn('first_2letter', F.lower('label')[0:2]) ]
