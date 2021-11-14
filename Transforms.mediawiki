@@ -30,8 +30,7 @@ You need to collect the max xxxx into a numerical variable in Python before putt
 
 [https://stackoverflow.com/questions/63079534/correlated-subquery-in-spark-sql  subquery-in-spark-sql:]
 
-spark.sql("""
-          select orderid, custid, case when existing_customer is null then 'N' else 'Y' end existing_customer
+   spark.sql("""select orderid, custid, case when existing_customer is null then 'N' else 'Y' end existing_customer
           from (select o.orderid, o.custid, c.custid existing_customer
                 from orders o
                 left join customer c
