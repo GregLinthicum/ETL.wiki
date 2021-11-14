@@ -38,5 +38,5 @@ Using subquery on From clause ( Spark, Scala not PySpark)
 
 Using LEFT JOIN as subquery
 
-{https://stackoverflow.com/questions/50446857/pyspark-sql-more-than-one-row-returned-by-a-subquery-used-as-an-expression  test.join(train.select('a', 'aml_freq_a'), ['a'], 'left')  ]
+[https://stackoverflow.com/questions/50446857/pyspark-sql-more-than-one-row-returned-by-a-subquery-used-as-an-expression  test.join(train.select('a', 'aml_freq_a'), ['a'], 'left')  ]
 
