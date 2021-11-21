@@ -52,7 +52,8 @@ glueContext.write_dynamic_frame.from_options(frame =DynamicFrame.fromDF(df, glue
 ## df should be of type DynamicFrame
 
 =========================
-[](https://docs.aws.amazon.com/en_en/glue/latest/dg/aws-glue-programming-etl-dynamo-db-cross-account.html)
+[docs.aws.amazon](https://docs.aws.amazon.com/en_en/glue/latest/dg/aws-glue-programming-etl-dynamo-db-cross-account.html)
+
 For a read and cross-account write across regions:
 
 import sys
