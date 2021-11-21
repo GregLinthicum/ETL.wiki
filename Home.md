@@ -51,4 +51,40 @@ INSERT OVERWRITE TABLE TEMPTODYNAMO SELECT * FROM TEMP;
 glueContext.write_dynamic_frame.from_options(frame =DynamicFrame.fromDF(df, glueContext, "final_df"), connection_type = "dynamodb", connection_options = {"tableName": "pceg_ae_test"})
 ## df should be of type DynamicFrame
 
+=========================
+[](https://docs.aws.amazon.com/en_en/glue/latest/dg/aws-glue-programming-etl-dynamo-db-cross-account.html)
+For a read and cross-account write across regions:
+
+import sys
+from pyspark.context import SparkContext
+from awsglue.context import GlueContext
+from awsglue.job import Job
+from awsglue.utils import getResolvedOptions
+ 
+args = getResolvedOptions(sys.argv, ["JOB_NAME"])
+glue_context= GlueContext(SparkContext.getOrCreate())
+job = Job(glue_context)
+job.init(args["JOB_NAME"], args)
+ 
+dyf = glue_context.create_dynamic_frame_from_options(
+    connection_type="dynamodb",
+    connection_options={
+        "dynamodb.region": "us-east-1",
+        "dynamodb.input.tableName": "test_source"
+    }
+)
+dyf.show()
+ 
+glue_context.write_dynamic_frame_from_options(
+    frame=dyf,
+    connection_type="dynamodb",
+    connection_options={
+        "dynamodb.region": "us-west-2",
+        "dynamodb.output.tableName": "test_sink",
+        "dynamodb.sts.roleArn": "<DynamoDBCrossAccessRole's ARN>"
+    }
+)
+ 
+job.commit()
+
 
