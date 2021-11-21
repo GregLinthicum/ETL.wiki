@@ -47,3 +47,8 @@ INSERT OVERWRITE TABLE TEMPTODYNAMO SELECT * FROM TEMP;
 
 =====================
 
+## You can add the following lines to your Glue ETL script:
+glueContext.write_dynamic_frame.from_options(frame =DynamicFrame.fromDF(df, glueContext, "final_df"), connection_type = "dynamodb", connection_options = {"tableName": "pceg_ae_test"})
+## df should be of type DynamicFrame
+
+
