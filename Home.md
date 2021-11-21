@@ -18,4 +18,32 @@ FROM   t2;
 ==========================================
 
 [Spark to DynamoDB](https://stackoverflow.com/questions/53044026/how-to-write-pyspark-dataframe-to-dynamodb-table)
+Here is how it can be done:
+
+Create a temporary hive table like
+
+CREATE TABLE TEMP(
+        column1 type,
+        column2 type...)
+ STORED AS ORC;
+
+Run your pySpark job and write your data to it
+
+dataframe.createOrReplaceTempView("df")
+spark.sql("INSERT OVERWRITE TABLE temp SELECT * FROM df")
+
+Create the dynamo connector table
+
+CREATE TABLE TEMPTODYNAMO(
+    column1 type,
+    column2 type...)
+STORED BY 'org.apache.hadoop.hive.dynamodb.DynamoDBStorageHandler'
+TBLPROPERTIES ("dynamodb.table.name" = "temp-to-dynamo",
+"dynamodb.column.mapping" = "column1:column1,column2:column2...";
+
+Overwrite that table with your temp table
+
+INSERT OVERWRITE TABLE TEMPTODYNAMO SELECT * FROM TEMP;
+
+=====================
 
