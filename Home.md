@@ -9,6 +9,7 @@ SELECT col1,
                   FROM   t1
                   WHERE  t1.col1 = t2.col1), 0) AS col2
 FROM   t2;
+
 |col1|col2|
 |----|----|
 |1   |1   |
