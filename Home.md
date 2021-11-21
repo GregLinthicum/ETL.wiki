@@ -15,3 +15,7 @@ FROM   t2;
 |2   |2   |
 |3   |3   |
 
+==========================================
+
+[Spark to DynamoDB](https://stackoverflow.com/questions/53044026/how-to-write-pyspark-dataframe-to-dynamodb-table)
+
