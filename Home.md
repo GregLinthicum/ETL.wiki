@@ -89,4 +89,5 @@ glue_context.write_dynamic_frame_from_options(
  
 job.commit()
 
+["connectionType": "dynamodb" as Sink](https://docs.aws.amazon.com/glue/latest/dg/aws-glue-programming-etl-connect.html)
 
