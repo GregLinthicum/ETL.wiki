@@ -93,4 +93,7 @@ job.commit()
 
 ## Data Pipeline with AWS Brew
 
-[[https://github.com/GregLinthicum/Attachments/blob/main/DataBrewipeline.PNG]](https://www.youtube.com/watch?v=oIfn5HGk19Q)
+[aws-dojo/analytic](https://www.youtube.com/watch?v=oIfn5HGk19Q)
+[[https://github.com/GregLinthicum/Attachments/blob/main/DataBrewipeline.PNG]]
+
+
