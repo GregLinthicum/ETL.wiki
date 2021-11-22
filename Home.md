@@ -91,3 +91,6 @@ job.commit()
 
 ["connectionType": "dynamodb" as Sink](https://docs.aws.amazon.com/glue/latest/dg/aws-glue-programming-etl-connect.html)
 
+## Data Pipeline with AWS Brew
+
+[[]](https://www.youtube.com/watch?v=oIfn5HGk19Q)
