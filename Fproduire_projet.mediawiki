@@ -1,0 +1,129 @@
+## FUNCTION Fproduire_projet return CLOB
+
+import sys
+from awsglue.transforms import *
+from awsglue.utils import getResolvedOptions
+from pyspark.context import SparkContext
+from awsglue.context import GlueContext
+from awsglue.job import Job
+
+## import findspark                                        ## local only 
+## findspark.init('C:\Spark\spark-3.2.0-bin-hadoop3.2')    ## local only 
+import pyspark
+from pyspark.sql import SparkSession
+from pyspark.sql import functions as F
+from pyspark.context import SparkContext
+sc = SparkContext.getOrCreate()
+spark = SparkSession(sc)
+glueContext = GlueContext(sc)
+from pyspark.sql.types import DecimalType, StructField, StructType,FloatType
+from awsglue.transforms import Join                        ##  Glue Syntax
+from awsglue.dynamicframe import DynamicFrame              ##  Glue Syntax
+from time import time
+from pyspark.sql import SQLContext
+sqlc = SQLContext(sc)
+
+
+t1 = time()
+
+## local only df_sommaire = spark.read.format("csv").option("header", "true").option("mode", "DROPMALFORMED").option("delimiter", ";") \
+## local only           .load("C:\\Users\\Cofomo\\Documents\\Oracle\\TablesAndVuesCSV\\VPES_SOMMAIRE_PROJET_952_rows original.csv")
+df_sommaire = glueContext.create_dynamic_frame.from_catalog(database = "oracleoffcloud", table_name = "vpes_sommaire_projet_952_rows_original_csv", transformation_ctx = "df_sommaire")
+print ( df_sommaire.count() )
+print ( '*** 444 ***')
+
+choice_list2 = ['BC','GARD','MF']
+## local only df_sommaire = df_sommaire.where( ~ F.col('TYPE_COMPO').isin(choice_list2))
+df_sommaire = df_sommaire.toDF().where( ~ F.col('TYPE_COMPO').isin(choice_list2) )
+
+print ( '*** 11 ***')
+## df_sommaire.show()
+
+## local only df_etab_compo = spark.read.format("csv").option("header", "true").option("mode", "DROPMALFORMED").option("delimiter", ";") \
+## local only           .load("C:\\Users\\Cofomo\\Documents\\Oracle\\TablesAndVuesCSV\\GDP.VED_ETAB_COMPO original.csv")
+df_etab_compo = glueContext.create_dynamic_frame.from_catalog(database = "oracleoffcloud", table_name = "gdp_ved_etab_compo_original_csv", transformation_ctx = "df_etab_compo")
+
+
+columns_to_drop = ['NOM_ABREGE_COMPO', 'PLACE_PERMIS_TOTAL', 'PLACE_PERMIS_ENFANT', 'PLACE_PERMIS_POUPON', 'NOM_MUN_COMPO']
+df_etab_compo1 =  DropFields.apply(df_etab_compo,  ['NOM_ABREGE_COMPO', 'PLACE_PERMIS_TOTAL', 'PLACE_PERMIS_ENFANT', 'PLACE_PERMIS_POUPON', 'NOM_MUN_COMPO'] )
+df_etab_compo2 =  DropFields.apply(df_etab_compo,  ['nom_abrege_compo', 'place_permis_total', 'place_permis_enfant', 'place_permis_poupon', 'nom_mun_compo'] )
+df_etab_compo =   DropFields.apply(df_etab_compo2, ['nom_abrege_etab']  )
+
+print ( df_etab_compo.count() )
+print ( '*** 211 ***')
+
+df_etab_compo.show()
+
+## plante !!!  Fproduire_projet =  Join.apply(frame1=df_sommaire , frame2=Join.apply(  frame1=df_etab_compo, frame2=df_sommaire , keys1= "NO_COMPO", keys2="NO_COMPO", transformation_ctx = "df_TRANSi" ) , keys1="NO_ETAB", keys2= "NO_ETAB",  transformation_ctx = "df_TRANSo" )    ##  Glue Syntax    .drop_fields(['NO_COMPO','NO_ETAB' ])     ##  Glue Syntax
+col_list = ["NO_COMPO","NO_ETAB"] 
+## local only Fproduire_projet = df_sommaire.join(df_etab_compo, col_list )
+
+print ( '*** 311 ***')
+
+## df_sommaireDF = df_sommaire.toDF()
+df_etab_compoDF = df_etab_compo.toDF()
+
+print ( df_sommaire.count() )
+print ( "  " )
+print ( df_etab_compoDF.count() )
+
+print ( '*** 1 ***')
+
+Fproduire_projet = df_sommaire.join(df_etab_compoDF, col_list )
+
+print ( '*** 2 ***')
+
+print ( Fproduire_projet.count() )
+
+choice_list = ['REAL', 'DEVEL' ]
+Fproduire_projet3 = Fproduire_projet.where(F.col('STATUT_INTERVENTION').isin(choice_list))
+
+print ( "*** 244  apres choice_list = ['REAL', 'DEVEL' ] ***")
+
+print ( Fproduire_projet3.count() )
+
+sqlc.registerDataFrameAsTable(Fproduire_projet, "dftab")
+pdateDebProjdDesist = '2019-02-20'
+
+print ( '*** 55555 ***')
+
+Fproduire_projet2 = spark.sql("SELECT * FROM dftab yy WHERE STATUT_INTERVENTION = 'DESIS' and COTE_APPREC_REAL in (60,70)  and DATE_STATUT_INTERVENTION  >= " + pdateDebProjdDesist )
+## Fproduire_projet2.show()
+print ( Fproduire_projet2.count() )
+
+
+print ( '*** 3 ***')
+Fproduire_projet = Fproduire_projet3.union(Fproduire_projet2 )
+
+print ( Fproduire_projet.count() )
+
+Fproduire_projet = Fproduire_projet.filter("APPEL_CAND_CODE is not null" )
+Fproduire_projet = Fproduire_projet.filter("DATE_AUTORISATION is not null" )
+
+print ( '***773 ***') 
+print ( Fproduire_projet.count() )
+
+
+elapsed = time() - t1
+print("Le temps écoulé est %f secondes. " % elapsed)
+
+print( "*** 33  *** " )
+
+
+print ( '***  TO DO  choisir les colonnes et formater address ***') 
+
+## ,
+Fproduire_projet = Fproduire_projet.select(['NO_COMPO', 'NO_ETAB', 'NOM_ABREGE_COMPO', 'PLACE_PERMIS_TOTAL', 'PLACE_PERMIS_ENFANT', 'PLACE_PERMIS_POUPON', 'NOM_MUN_COMPO', 'NO_CIVIQUE_COMPO', 'RUE_COMPO', 'CODE_POSTAL_COMPO'])
+
+print( "***  select fait  *** " )
+
+Fproduire_projetDyn = DynamicFrame.fromDF( Fproduire_projet, glueContext, "Fproduire_projetDyn").coalesce(1)
+datasink2 = glueContext.write_dynamic_frame.from_options(frame = Fproduire_projetDyn, connection_type = "s3", connection_options = {"path": "s3://bobgrossavecglue/Projet_json"}, format = "json", transformation_ctx = "datasink2")
+
+
+print( "*** 703  *** " )
+
+elapsed = time() - t1
+print("Le temps écoulé est %f secondes. " % elapsed)
+
+print(Fproduire_projet.count())
