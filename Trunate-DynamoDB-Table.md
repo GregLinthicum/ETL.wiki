@@ -1,0 +1,1 @@
+[delete all items DynamoDB using Python](https://stackoverflow.com/questions/55169952/delete-all-items-dynamodb-using-python)
