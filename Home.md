@@ -96,4 +96,12 @@ job.commit()
 [aws-dojo/analytic](https://www.youtube.com/watch?v=oIfn5HGk19Q)
 [[https://github.com/GregLinthicum/Attachments/blob/main/DataBrewipeline.PNG]]
 
+=========================================================
 
+[]()
+
+args = getResolvedOptions(sys.argv, ['input_file_path']
+
+aws glue start-job-run --job-name your_yob_name --arguments='--input_file_path="s3://dsb-lfnsrn-001/lndg/data/CompanyData_UK.csv"'
+
+aws glue start-job-run --job-name your_yob_name --arguments "{\"--FILTER_CONDITION\": \"REPORT_DT='2019-01-01'\"}"
