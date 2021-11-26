@@ -130,7 +130,7 @@ library/redshift_module-0.1-py2.7-none-any.whl"]}'
 [Providing Your Own Python Library](https://docs.aws.amazon.com/glue/latest/dg/glue-dg.pdf)
 
 
-
+[Local Debugging of AWS Glue Jobs](https://support.wharton.upenn.edu/help/glue-debugging)
 
 
 
