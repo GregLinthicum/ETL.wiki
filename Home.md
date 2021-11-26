@@ -112,3 +112,26 @@ aws glue start-job-run --job-name your_yob_name --arguments "{\"--FILTER_CONDITI
 [Sharing re-usable code across multiple AWS Glue jobs](https://medium.com/@bv_subhash/sharing-re-usable-code-across-multiple-aws-glue-jobs-290e7e8b3025)
 
 [Using Python Libraries with AWS Glue](https://docs.aws.amazon.com/glue/latest/dg/aws-glue-programming-python-libraries.html)
+
+
+## Providing Your Own Python Library
+
+
+You might already have one or more Python libraries packaged as an .egg or a .whl file. If so, you can
+specify them to your job using the AWS Command Line Interface (AWS CLI) under the "—extra-py-
+files" flag, as in the following example.
+
+aws glue create-job --name python-redshift-test-cli --role role --command '{"Name" : 
+ "pythonshell", "ScriptLocation" : "s3://MyBucket/python/library/redshift_test.py"}' 
+     --connections Connections=connection-name --default-arguments '{"--extra-py-files" :
+ ["s3://MyBucket/python/library/redshift_module-0.1-py2.7.egg", "s3://MyBucket/python/
+library/redshift_module-0.1-py2.7-none-any.whl"]}'
+
+[Providing Your Own Python Library](https://docs.aws.amazon.com/glue/latest/dg/glue-dg.pdf)
+
+
+
+
+
+
+
