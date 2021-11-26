@@ -111,4 +111,4 @@ aws glue start-job-run --job-name your_yob_name --arguments "{\"--FILTER_CONDITI
 
 [Sharing re-usable code across multiple AWS Glue jobs](https://medium.com/@bv_subhash/sharing-re-usable-code-across-multiple-aws-glue-jobs-290e7e8b3025)
 
-
+[Using Python Libraries with AWS Glue](https://docs.aws.amazon.com/glue/latest/dg/aws-glue-programming-python-libraries.html)
