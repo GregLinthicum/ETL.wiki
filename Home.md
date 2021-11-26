@@ -105,3 +105,10 @@ args = getResolvedOptions(sys.argv, ['input_file_path']
 aws glue start-job-run --job-name your_yob_name --arguments='--input_file_path="s3://dsb-lfnsrn-001/lndg/data/CompanyData_UK.csv"'
 
 aws glue start-job-run --job-name your_yob_name --arguments "{\"--FILTER_CONDITION\": \"REPORT_DT='2019-01-01'\"}"
+
+
+========================================================
+
+[Sharing re-usable code across multiple AWS Glue jobs](https://medium.com/@bv_subhash/sharing-re-usable-code-across-multiple-aws-glue-jobs-290e7e8b3025)
+
+
