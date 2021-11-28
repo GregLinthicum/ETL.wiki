@@ -135,6 +135,6 @@ library/redshift_module-0.1-py2.7-none-any.whl"]}'
 
 [Local Debugging of AWS Glue Jobs](https://support.wharton.upenn.edu/help/glue-debugging)
 
-
+[Jupyter magic commands](https://www.youtube.com/watch?v=HW29067qVWk)
 
 
