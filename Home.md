@@ -137,4 +137,6 @@ library/redshift_module-0.1-py2.7-none-any.whl"]}'
 
 [Jupyter magic commands](https://www.youtube.com/watch?v=HW29067qVWk)
 
+[Running Jupyter Notebook on an EC2 Server](https://dataschool.com/data-modeling-101/running-jupyter-notebook-on-an-ec2-server/)
+
 
