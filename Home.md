@@ -140,3 +140,5 @@ library/redshift_module-0.1-py2.7-none-any.whl"]}'
 [Running Jupyter Notebook on an EC2 Server](https://dataschool.com/data-modeling-101/running-jupyter-notebook-on-an-ec2-server/)
 
 [Importing Jupyter Notebooks as Modules](https://jupyter-notebook.readthedocs.io/en/stable/examples/Notebook/Importing%20Notebooks.html)
+
+[code grep](https://www.codegrepper.com/code-examples/whatever/how+to+create+requirements.txt)
