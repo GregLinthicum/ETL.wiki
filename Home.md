@@ -1,3 +1,5 @@
+[Creating and Using a Jupyter Instance on AWS (with AMI)](https://d0.awsstatic.com/WWPS/pdf/AWS_Jupyter_Instance_Whitepaper_v6.pdf)
+
 Boto 3: AWS Python SDK
 Boto 3 is AWS’ Python Software Development Kit (SDK). It supports Python 2.6.5+, 2.7 and 3.3+. With it you can easily integrate Python applications, libraries or scripts with over 50 AWS services. It includes many specific service features, such as allowing multi-part transfers for S3 or simplified query conditions or DynamoDB.
 
