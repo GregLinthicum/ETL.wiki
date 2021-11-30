@@ -1,3 +1,5 @@
+[Ajout d'un point de terminaison de développement](https://docs.aws.amazon.com/fr_fr/glue/latest/dg/add-dev-endpoint.html)
+
 [Creating and Using a Jupyter Instance on AWS (with AMI)](https://d0.awsstatic.com/WWPS/pdf/AWS_Jupyter_Instance_Whitepaper_v6.pdf)
 
 Boto 3: AWS Python SDK
